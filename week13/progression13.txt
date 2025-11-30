@@ -1,0 +1,49 @@
+Progression13 DOM / Edit Form / CRUD
+
+-   การทำงานของ DOM และฟอร์ม Edit
+    -   ใช้ querySelector เพื่อดึง element ที่ต้องการจาก DOM
+    -   เมื่อกดปุ่ม Edit -> โหลดข้อมูลเดิมขึ้นฟอร์มด้วย .value
+    -   ต้องเก็บ hidden field เช่น id เพื่อแยกโหมดเพิ่มข้อมูล vs แก้ไขข้อมูล
+    -   โครงสร้าง DOM ที่ใช้ เช่น p.textContent สำหรับแสดงข้อความใน card
+-   Step การทำงานของ Edit Function
+    -   Step 1: ดึงข้อมูลเก่าเข้าฟอร์ม
+    -   Step 2: เติม hidden id ในฟอร์มสำหรับ update
+    -   Step 3: หลัง submit ให้เรียก backend update ก่อน แล้วค่อย update
+-   การสร้าง Element แบบ Dynamic
+    -   ใช้ document.createElement()
+    -   ใส่ class ด้วย .className
+    -   ใส่ข้อความด้วย .textContent
+    -   ใส่ children ด้วย .appendChild()
+-   ความสำคัญของลำดับ appendChild
+    -   ต้องสร้าง element ภายในให้ครบก่อนแล้วค่อย append ใส่ container
+    -   ถ้าลำดับผิด UI จะไม่ตรงกับที่ออกแบบไว้
+-   ปัญหาที่พบบ่อย (Common Issues)
+    -   ลืม export/import ในโมดูล -> ฟังก์ชันไม่ทำงาน
+    -   ลืม querySelector -> DOM element หาไม่เจอ
+    -   ลืมใส่ id ในฟอร์มตอน edit ทำให้กด update แล้วกลายเป็น create ใหม่
+-   Build Tool / Folder Dist
+    -   ไฟล์ที่ build แล้วจะถูก merge เป็นไฟล์เดียว เช่น:
+        -   main.js
+        -   index.html
+    -   เปิดโฟลเดอร์ dist ด้วย Live Server เพื่อทดสอบ version ที่ build
+-   JSON Server / API CRUD Flow
+    -   Fetch -> แสดงข้อมูลเป็น list
+    -   Add -> POST ข้อมูลใหม่
+    -   Edit -> PUT/PATCH พร้อม id
+    -   Delete -> DELETE โดยส่ง id
+    -   ปัญหาที่เจอบ่อย: response ไม่มาเพราะ path endpoint ผิดหรือ
+        server ไม่รัน
+-   การ Debug ด้วย Network Tab
+    -   ตรวจ request/response
+    -   เช็กข้อมูลที่ส่งกลับว่าถูกต้องไหม
+    -   ตรวจ header ว่ามี Content-Type ครบหรือไม่
+-   การจัดการ Dialog / Modal
+    -   ปุ่ม OK และ Cancel ต้องมี eventListener แยกกัน
+    -   กด OK -> ทำ action ตามที่กำหนด เช่น ปิด dialog + return ค่า
+    -   กด Cancel -> ปิด dialog เฉยๆ
+    -   ต้องระวังชื่อ id ปุ่ม OK/Cancel ไม่ให้สลับกัน
+-   สิ่งที่ต้องเตรียมสำหรับ Project
+    -   ทำปุ่มให้ครบ (Add/Edit/Delete)
+    -   ตรวจ flow ของข้อมูลในทุกขั้นตอน
+    -   ใช้ fetchUtil.js แยกฟังก์ชัน API
+    -   เตรียม UI ให้พร้อมสำหรับการทดสอบกับอาจารย์

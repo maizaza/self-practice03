@@ -1,0 +1,46 @@
+Progression14 - Date time
+
+-   ฝึกใช้งาน Date และการจัดรูปแบบวันที่/เวลา
+    -   toString(): แสดงวันที่ตามรูปแบบของเครื่องผู้ใช้ ไม่สามารถกำหนด option ได้
+    -   toISOString(): แปลงวันที่เป็นเวลามาตรฐานสากล (UTC)
+    -   Intl.DateTimeFormat(): ใช้กำหนดรูปแบบวันที่/เวลาได้ละเอียด เช่น day, month, year, hour, timeZone
+    -   ใช้ opts เพื่อกำหนด format เฉพาะ เช่น { dateStyle: “short” }
+        ข้อดี: ควบคุมรูปแบบได้, ใช้ได้หลาย locale
+-   ความแตกต่างระหว่าง local time และ UTC
+    -   เวลาแสดงแบบ local จะเปลี่ยนตาม timezone ของเครื่อง
+    -   เวลาแบบ UTC จะอ้างอิงมาตรฐานเดียวกันทั่วโลก
+    -   Date string ที่ลงท้ายด้วย Z คือ UTC
+-   การใช้ resolvedOptions()
+    -   ใช้ดึงข้อมูล locale, timeZone, numberingSystem ของเครื่องผู้ใช้
+    -   ช่วยให้ detect settings ของ user เพื่อเลือก format ที่เหมาะสม
+-   การสร้าง Date จาก date string
+    -   หากไม่ใส่ Z -> เป็น local datetime
+    -   หากใส่ Z -> เป็น UTC datetime
+    -   ต้องจดจำว่าค่าที่เห็นใน Console
+        อาจต่างจากค่าที่กำหนดเพราะมีการแปลง timezone
+-   การทำงานของ async/await และ Promise
+    -   async function จะ return Promise เสมอ
+    -   ถ้าไม่ handle Promise -> โค้ดจะข้ามการรอผลทันที
+    -   ใช้ await เพื่อรอผลลัพธ์แบบ asynchronous
+    -   ตัวอย่าง setTimeout ใช้สาธิตลำดับ asynchronous
+-   ความสำคัญของ try–catch
+    -   ใช้จัดการ error ของ asynchronous เช่น fetch fail
+    -   ป้องกันโปรแกรมล้มเมื่อเกิด error
+    -   ควรทำเป็นมาตรฐานเวลาเขียน async function
+-   การใช้งาน JSON Server และ npm script
+    -   เพิ่ม dependency json-server เพื่อจำลอง backend
+    -   เพิ่ม script เช่น: “npm run backend” เพื่อรัน mock server
+    -   เปลี่ยน port ได้เมื่อชนกับโปรแกรมอื่น
+    -   ใช้ fetch ติดต่อ endpoint เช่น /quotes
+-   การแยกไฟล์โค้ดเป็น module
+    -   แยก fetchUtil.js สำหรับติดต่อ API (GET, POST, PUT, DELETE)
+    -   export ฟังก์ชันออกจากไฟล์ และ import ในไฟล์อื่น
+    -   ปัญหาที่พบบ่อย: ลืม export -> ฟังก์ชันใช้ไม่ได้
+-   การทำงานของ frontend ผ่าน Vite
+    -   dev server อยู่ที่ port 5173
+    -   auto reload เมื่อแก้ไขไฟล์
+    -   build แล้วจะสร้างโฟลเดอร์ dist สำหรับ deploy
+-   การทดสอบ API ด้วย Network Tab
+    -   ตรวจสอบ response, request, header
+    -   ดูว่ามี error จาก backend หรือ frontend
+    -   ใช้ console.log() หลายจุดเพื่อตรวจสอบ flow

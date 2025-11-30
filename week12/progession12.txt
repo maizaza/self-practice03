@@ -1,0 +1,51 @@
+Progression12 FETCH API
+-   ฝึกทำความเข้าใจ DOM และ Dynamic DOM
+    -   ใช้ document.createElement() ในการสร้าง element ใหม่ด้วย JavaScript
+    -   ใช้ .className, .textContent, .dataset.id เพื่อกำหนด class, เนื้อหา และข้อมูลกำกับ element
+    -   ใช้ .appendChild() เพื่อนำ element ย่อยไปไว้ใน element หลัก
+    -   ใช้เพื่อ render UI แบบ dynamic เช่น การสร้าง ที่ภายในมี พร้อมปุ่ม edit/delete ตามข้อมูลที่ fetch มา
+-   ฝึกใช้งาน Fetch API แบบถูกต้อง
+    -   รูปแบบมาตรฐาน: const response = await fetch(url); const data = await response.json();
+    -   fetch() คืนค่า Promise -> ต้องใช้ await ใน async function เท่านั้น
+    -   ขั้นตอนของการ fetch:
+        -   รับ URL จากภายนอก
+        -   เรียก fetch(url) เพื่อสร้าง request
+        -   ได้ response object กลับมา
+        -   ใช้ response.json() เพื่อแปลงเป็นข้อมูลจริง (data)
+            ที่นำไปใช้งานได้
+-   ฝึกการแยกโค้ดเป็นไฟล์ Library / Utility File
+    -   สร้างไฟล์เฉพาะ เช่น fetchUtil.js เพื่อรวมฟังก์ชัน CRUD
+    -   ส่วนอื่นของ frontend สามารถ import ฟังก์ชันไปใช้ได้
+    -   หากไม่มีการ export ฟังก์ชัน -> import ไม่ได้
+    -   ปัญหาที่พบบ่อยในห้องเรียน: ลืม export ทำให้เรียกฟังก์ชันไม่ได้
+-   ฝึกใช้ Environment (.env) เพื่อแยกค่าที่เปลี่ยนบ่อย
+    -   เก็บ URL เช่น BASE_URL ไว้ในไฟล์ .env
+    -   เวลา deploy ไม่ต้องเปลี่ยนหลายไฟล์ใน source code
+    -   เช่นจาก http://localhost:5000 เปลี่ยนเป็น domain
+        จริงโดยไม่แตะโค้ดในทุกไฟล์
+-   ฝึกการใช้ try–catch ใน async function
+    -   ครอบคำสั่งที่มีโอกาสเกิด error เช่น fetch ที่ server อาจไม่ตอบ
+    -   ใช้เพื่อป้องกันไม่ให้โปรแกรมพังจาก error ที่ไม่ได้จัดการ
+    -   แสดงข้อความ error ให้ user หรือ developer ตรวจสอบได้ง่ายขึ้น
+-   ทบทวนการทำงานของ REST API ที่ใช้บ่อย
+    -   GET -> ดึงข้อมูล
+    -   POST -> สร้างข้อมูลใหม่
+    -   PUT/PATCH -> อัปเดตข้อมูล
+    -   DELETE -> ลบข้อมูล
+    -   พร้อม header ที่จำเป็น เช่น Content-Type: application/json หรือ
+        token สำหรับ auth
+-   ทำความเข้าใจการใช้ JSON Server (Backend จำลอง)
+    -   ใช้เพื่อสร้าง backend แบบง่ายๆ สำหรับฝึก frontend
+    -   run backend ผ่าน port 5000
+    -   frontend fetch ไปที่ endpoint เช่น /items
+    -   ใช้เพื่อฝึก CRUD โดยไม่ต้องเขียน backend จริง
+
+สรุปทักษะที่ได้: 
+- สร้างและจัดการ DOM แบบ dynamic ได้ 
+- ใช้Fetch API ร่วมกับ async/await ได้คล่อง 
+- เข้าใจการทำงานของ Promise 
+- ใช้try–catch เพื่อให้โค้ดปลอดภัยขึ้น 
+- แยกโค้ดเป็นไฟล์ utility และใช้ import/export ถูกต้อง 
+- ใช้ .env เพื่อบริหารค่าที่เปลี่ยนบ่อย เช่น URL 
+- เข้าใจการใช้งาน REST API ทุก operation 
+-  ใช้ JSON Server เพื่อจำลองbackend สำหรับฝึก frontend ได้
